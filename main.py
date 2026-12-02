@@ -1,1 +1,0 @@
-from src import _package_
