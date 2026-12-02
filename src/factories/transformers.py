@@ -1,14 +1,14 @@
 #Замыкания
 
 def create_replacer(old: str, new: str):
-    #Преобразователь для замены слов
+    '''Преобразователь для замены слов'''
     def replacer(text):
         return text.replace(old, new)
     return replacer
 
 
 def create_prefix_adder(prefix: str):
-    #Преобразователь для добавления префикса в начало строк
+    '''Преобразователь для добавления префикса в начало строк'''
     def prefix_adder(text):
         lines = text.splitlines()
         res = []
@@ -20,7 +20,7 @@ def create_prefix_adder(prefix: str):
 
 
 def create_word_filter(min_length: int):
-    #Преобразователь для удаления слов по их длине
+    '''Преобразователь для удаления слов по их длине'''
     def word_filter(text):
         lines = text.splitlines()
         result = []
@@ -35,7 +35,7 @@ def create_word_filter(min_length: int):
     return word_filter
 
 def create_pipeline(funcs):
-    #Функция вызова всех преобразователей
+    '''Функция вызова всех преобразователей'''
     def pipeline(text):
         for function in funcs:
             text = function(text)

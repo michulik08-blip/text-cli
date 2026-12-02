@@ -1,8 +1,8 @@
 import functools
 
 def log_calls(func):
+    '''декоратор, добавляющий вывод в консоль информации о функции'''
     @functools.wraps(func)
-    #декоратор, добавляющий вывод в консоль информации о функции
     def  wrapper(*args, **kwargs):
         print(f' ВЫЗОВ ФУНКЦИИ "{func.__name__}"\nАргументы: {args}')
 
@@ -13,7 +13,7 @@ def log_calls(func):
     return wrapper
 
 def count_calls(func):
-    #декоратор, считающий количество вызовов функции
+    '''декоратор, считающий количество вызовов функции'''
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
         wrapper.call_count += 1
@@ -23,7 +23,7 @@ def count_calls(func):
     return wrapper
 
 def retry(times=3):
-    #Декторатор с параметром для перепроверки при запуске программы
+    '''Декторатор с параметром для перепроверки при запуске программы'''
     def retry_decorator(func):
 
         @functools.wraps(func)
