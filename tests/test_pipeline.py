@@ -10,8 +10,7 @@ from textcli.factories import create_replacer, create_prefix_adder
 
 class TestProcessor(unittest.TestCase):
     def setUp(self):
-        self.p = TextProcessor([create_replacer("a", "b"),
-                                create_prefix_adder(">")])
+        self.p = TextProcessor([create_replacer("a", "b"), create_prefix_adder(">")])
 
     def test_process_order(self):
         self.assertEqual(self.p.process("aa"), ">bb")
