@@ -104,11 +104,38 @@ def main() -> int:
     if args.verbose:
         print(f"textcli v{__version__}")
 
-    text = load_data(Path(args.input))
+    input_path = Path(args.input)
+    if input_path.is_dir():
+        print(f"Ошибка: {input_path} - это папка, а не файл")
+        return 1
+    try:
+        text = load_data(input_path)
+    except FileNotFoundError:
+        print(f"Ошибка: файл не найден по пути {input_path}")
+        return 1
+    except PermissionError:
+        print(f"Нет прав на чтение файла по пути {input_path}")
+        return 1
+    except UnicodeDecodeError:
+        print(f"Ошибка: файл по пути {input_path} не читается по кодировке utf-8")
+        return 3
+    if not text.strip():
+        print("Предупреждение: входной файл пуст")
+
+
 
     if args.mode == "process":
         result = mode_process(text, args)
-        save_data(Path(args.output), result)
+
+        try:
+            save_data(Path(args.output), result)
+        except PermissionError:
+            print(f'Ошибка: нет прав на запись')
+            return 2
+        except OSError as error:
+            print(f"Ошибка записи файла {args.output}: {error}")
+            return 2
+
         print(f"Результат сохранён: {args.output}")
     elif args.mode == "analyze":
         mode_analyze(text, args)
