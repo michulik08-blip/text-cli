@@ -1,6 +1,8 @@
 __pycache__/
 *.pyc
 
+.ЛР10/
+
 .venv/
 
 .vscode/
