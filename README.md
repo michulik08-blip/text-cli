@@ -103,7 +103,50 @@ python --version
 
 Программа поддерживает аргументы командной строки для выбора входного и выходного файлов, режима работы и параметров обработки текста.
 
-Подробные примеры запуска и описание режимов работы будут приведены в разделе «Запуск программы».
+Примеры команд, при выполнении которых будет успешный запуск:
+- при режиме process
+```
+python main.py -i data/input.txt
+python main.py -i data/input.txt --replace Python C++
+python main.py -i data/input.txt --min-length 4
+python main.py -i data/input.txt --prefix ">>> "
+```
+- при режиме analyze
+```
+python main.py -i data/input.txt -m analyze
+python main.py -i data/input.txt -m analyze --replace Python Java --prefix ">>> "
+```
+- при режиме stats
+```
+python main.py -i data/input.txt -m stats
+```
+
+Пример команд, при выполнении которых запуск будет не успешен:
+- входной файл не существует. Код выхода - 1
+```
+python main.py -i data/does_not_exist.txt
+```
+- вместо файла указана папка
+```
+python main.py -i data
+```
+- неподходящая кодировка входного файла. Код выхода - 3
+```
+Сначала создать такой файл командой: printf '\377' > data/invalid_utf8.txt
+Затем выполнить: python main.py -i data/invalid_utf8.txt
+```
+- ошибка при сохранении результата. Код выхода - 2
+```
+python main.py -i data/input.txt -o data
+```
+- отсутствует обязательный аргумент. Код выхода - отсутствует
+```
+python main.py
+```
+Команды для проверки содержания файла app.log:
+```
+tail -n 20  data/app.log
+```
 
 ## Тестирование
 
