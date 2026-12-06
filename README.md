@@ -105,46 +105,62 @@ python --version
 
 Примеры команд, при выполнении которых будет успешный запуск:
 - при режиме process
-```
+```powershell
 python main.py -i data/input.txt
 python main.py -i data/input.txt --replace Python C++
 python main.py -i data/input.txt --min-length 4
 python main.py -i data/input.txt --prefix ">>> "
 ```
 - при режиме analyze
-```
+```powershell
 python main.py -i data/input.txt -m analyze
 python main.py -i data/input.txt -m analyze --replace Python Java --prefix ">>> "
 ```
 - при режиме stats
-```
+```powershell
 python main.py -i data/input.txt -m stats
 ```
 
 Пример команд, при выполнении которых запуск будет не успешен:
 - входной файл не существует. Код выхода - 1
-```
+```powershell
 python main.py -i data/does_not_exist.txt
 ```
 - вместо файла указана папка
-```
+```powershell
 python main.py -i data
 ```
 - неподходящая кодировка входного файла. Код выхода - 3
+```powershell
+python main.py -i data/does_not_exist.txt
 ```
+- вместо файла указана папка
+```powershell
+python main.py -i data
+```
+- неподходящая кодировка входного файла. Код выхода - 3
+```powershell
 Сначала создать такой файл командой: printf '\377' > data/invalid_utf8.txt
 Затем выполнить: python main.py -i data/invalid_utf8.txt
 ```
 - ошибка при сохранении результата. Код выхода - 2
-```
+```powershell
 python main.py -i data/input.txt -o data
 ```
 - отсутствует обязательный аргумент. Код выхода - отсутствует
-```
+```powershell
 python main.py
 ```
 Команды для проверки содержания файла app.log:
+```powershell
+python main.py -i data/input.txt -o data
 ```
+- отсутствует обязательный аргумент. Код выхода - отсутствует
+```powershell
+python main.py
+```
+Команды для проверки содержания файла app.log:
+```powershell
 tail -n 20  data/app.log
 ```
 
