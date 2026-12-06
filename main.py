@@ -104,10 +104,12 @@ def mode_analyze(text: str, args: argparse.Namespace) -> None:
     if not transformers:
         print("Предупреждение: фильтры не заданы, текст не изменён")
     analyzer = Analyzer(text)
+    
     for transformer in transformers:
         analyzer(transformer)
         write_log("INFO", f"Применён фильтр {transformer.__name__}, "
                           f"размер после: {len(analyzer)} символов")
+        
     print("Применённые преобразователи:", analyzer.history() or "нет")
     print("Размер текста (символов):", len(analyzer))
     print("Начало текста:", analyzer)
