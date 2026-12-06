@@ -132,10 +132,26 @@ python main.py -i data
 ```
 - неподходящая кодировка входного файла. Код выхода - 3
 ```powershell
+python main.py -i data/does_not_exist.txt
+```
+- вместо файла указана папка
+```powershell
+python main.py -i data
+```
+- неподходящая кодировка входного файла. Код выхода - 3
+```powershell
 Сначала создать такой файл командой: printf '\377' > data/invalid_utf8.txt
 Затем выполнить: python main.py -i data/invalid_utf8.txt
 ```
 - ошибка при сохранении результата. Код выхода - 2
+```powershell
+python main.py -i data/input.txt -o data
+```
+- отсутствует обязательный аргумент. Код выхода - отсутствует
+```powershell
+python main.py
+```
+Команды для проверки содержания файла app.log:
 ```powershell
 python main.py -i data/input.txt -o data
 ```
